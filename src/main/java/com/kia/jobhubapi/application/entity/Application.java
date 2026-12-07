@@ -1,0 +1,27 @@
+package com.kia.jobhubapi.application.entity;
+
+import com.kia.jobhubapi.common.entity.BaseEntity;
+import com.kia.jobhubapi.job.entity.Job;
+import com.kia.jobhubapi.user.entity.User;
+import jakarta.persistence.*;
+import lombok.*;
+
+
+@Entity
+@Table(name = "Tbl_application")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+public class Application extends BaseEntity {
+
+    @ManyToOne
+    @JoinColumn(name = "candidate_id")
+    private User candidate;
+
+
+    @ManyToOne
+    @JoinColumn(name = "job_id")
+    private Job job;
+
+}
