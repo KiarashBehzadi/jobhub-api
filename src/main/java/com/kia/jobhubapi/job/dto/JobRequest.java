@@ -4,7 +4,7 @@ public record JobRequest(
         String title,
         String description,
         String city,
-        String salary
+        Long salary
 
 ) {
 }
