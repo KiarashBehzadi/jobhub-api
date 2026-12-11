@@ -1,10 +1,13 @@
 package com.kia.jobhubapi.job.dto;
 
+import com.kia.jobhubapi.common.enums.JobStatus;
+
 public record JobResponse(
         Long id,
         String title,
         String description,
         String city,
-        String salary
+        Long salary,
+        JobStatus status
 ) {
 }
