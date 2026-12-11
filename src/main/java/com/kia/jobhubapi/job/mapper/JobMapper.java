@@ -1,0 +1,34 @@
+package com.kia.jobhubapi.job.mapper;
+
+import com.kia.jobhubapi.common.enums.JobStatus;
+import com.kia.jobhubapi.job.dto.JobRequest;
+import com.kia.jobhubapi.job.dto.JobResponse;
+import com.kia.jobhubapi.job.entity.Job;
+
+public final class JobMapper {
+
+    // Maps Job Entity to JobResponse DTO
+    public static JobResponse toJobResponse(Job job){
+        return new JobResponse(
+                job.getId(),
+                job.getTitle(),
+                job.getDescription(),
+                job.getCity(),
+                job.getSalary(),
+                job.getStatus()
+        );
+    }
+
+    // Maps JobRequest DTO to Job Entity
+    public static Job toJobEntity(JobRequest request){
+        return new Job(
+                request.title(),
+                request.description(),
+                request.city(),
+                request.salary(),
+                JobStatus.OPEN
+        );
+    }
+
+
+}
