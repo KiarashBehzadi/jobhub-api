@@ -3,6 +3,7 @@ package com.kia.jobhubapi.job.mapper;
 import com.kia.jobhubapi.common.enums.JobStatus;
 import com.kia.jobhubapi.job.dto.JobRequest;
 import com.kia.jobhubapi.job.dto.JobResponse;
+import com.kia.jobhubapi.job.dto.UpdateJobRequest;
 import com.kia.jobhubapi.job.entity.Job;
 
 public final class JobMapper {
@@ -28,6 +29,27 @@ public final class JobMapper {
                 request.salary(),
                 JobStatus.OPEN
         );
+    }
+
+    // Updates Job Entity
+    public static void updateJobEntity(Job job, UpdateJobRequest request){
+
+        if (request.title() != null) {
+            job.setTitle(request.title());
+        }
+
+        if (request.description() != null) {
+            job.setDescription(request.description());
+        }
+
+        if (request.city() != null) {
+            job.setCity(request.city());
+        }
+
+        if (request.salary() != null) {
+            job.setSalary(request.salary());
+        }
+
     }
 
 
