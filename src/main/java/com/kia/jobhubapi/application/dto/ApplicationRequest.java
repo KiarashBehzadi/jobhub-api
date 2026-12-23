@@ -1,7 +1,7 @@
 package com.kia.jobhubapi.application.dto;
 
 public record ApplicationRequest(
-        Long candidateId,
+        Long userId,
         Long jobId
 ) {
 }
