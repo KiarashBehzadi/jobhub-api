@@ -1,4 +1,4 @@
-package com.kia.jobhubapi.application.exception;
+package com.kia.jobhubapi.exception;
 
 public class ApplicationAlreadyExistsException extends RuntimeException {
     public ApplicationAlreadyExistsException() {
