@@ -6,9 +6,10 @@ import com.kia.jobhubapi.job.dto.*;
 import com.kia.jobhubapi.job.entity.Job;
 import com.kia.jobhubapi.job.mapper.JobMapper;
 import com.kia.jobhubapi.job.repository.JobRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
 
 
 @Service
@@ -41,12 +42,10 @@ public class JobServiceImpl implements JobService{
 
 
     @Override
-    public List<JobResponse> getAllJobs() {
+    public Page<JobResponse> getAllJobs(Pageable pageable) {
 
-        return jobRepository.findAll()
-                .stream()
-                .map(JobMapper::toJobResponse)
-                .toList();
+        return jobRepository.findAll(pageable)
+                .map(JobMapper::toJobResponse);
     }
 
 
