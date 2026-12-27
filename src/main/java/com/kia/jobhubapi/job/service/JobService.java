@@ -3,8 +3,9 @@ package com.kia.jobhubapi.job.service;
 import com.kia.jobhubapi.job.dto.JobRequest;
 import com.kia.jobhubapi.job.dto.JobResponse;
 import com.kia.jobhubapi.job.dto.UpdateJobRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import java.util.List;
 
 public interface JobService {
 
@@ -12,13 +13,12 @@ public interface JobService {
 
     JobResponse getJobById(Long id);
 
-    List<JobResponse> getAllJobs();
+    Page<JobResponse> getAllJobs(Pageable pageable);
 
     JobResponse updateJob(Long id, UpdateJobRequest request);
 
     JobResponse closeJob(Long id);
 
-    void deleteJob(Long id);
 
 
 
