@@ -2,6 +2,7 @@ package com.kia.jobhubapi.job.entity;
 
 import com.kia.jobhubapi.common.entity.BaseEntity;
 import com.kia.jobhubapi.common.enums.JobStatus;
+import com.kia.jobhubapi.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -27,4 +28,10 @@ public class Job extends BaseEntity {
     private JobStatus status;
 
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "employer_id", nullable = false)
+    private User employer;
+
+
 }
+
