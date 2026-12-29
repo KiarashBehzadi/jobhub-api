@@ -2,17 +2,17 @@ package com.kia.jobhubapi.application.service;
 
 import com.kia.jobhubapi.application.dto.ApplicationRequest;
 import com.kia.jobhubapi.application.dto.ApplicationResponse;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface ApplicationService {
 
 
     ApplicationResponse applyForJob(ApplicationRequest request);
 
-    List<ApplicationResponse> getApplicationByUser(Long userId);
+    Page<ApplicationResponse> getApplicationByUser(Long userId, Pageable pageable);
 
-    List<ApplicationResponse> getApplicationByJob(Long jobId);
+    Page<ApplicationResponse> getApplicationByJob(Long jobId, Pageable pageable);
 
     ApplicationResponse approveApplication(Long applicationId);
 
