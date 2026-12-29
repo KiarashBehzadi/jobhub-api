@@ -9,7 +9,10 @@ import lombok.*;
 
 
 @Entity
-@Table(name = "Tbl_application")
+@Table(name = "Tbl_application",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_application_user_job",
+                columnNames = {"user_id", "job_id"}))
 @Getter
 @Setter
 @AllArgsConstructor
