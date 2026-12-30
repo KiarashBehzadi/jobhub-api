@@ -2,6 +2,20 @@ spring:
   application:
     name: jobhub-api
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/JobHub
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+
 
 # swagger-ui custom path
 springdoc:
