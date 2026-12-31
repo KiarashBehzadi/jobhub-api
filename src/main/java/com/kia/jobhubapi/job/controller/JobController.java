@@ -87,6 +87,18 @@ public class JobController {
     }
 
 
+    @PatchMapping("/{id}/close")
+    @Operation(summary = "Close Job")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200",
+                    description = "Job closed successfully"),
+            @ApiResponse(responseCode = "404",
+                    description = "Job not found"),
+            @ApiResponse(responseCode = "400",
+                    description = "Job is already closed")
+    })
+    public ResponseEntity<JobResponse> closeJob(
+            @PathVariable Long id) {
 
         JobResponse response = jobService.closeJob(id);
 
