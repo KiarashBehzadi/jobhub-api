@@ -6,6 +6,8 @@ import com.kia.jobhubapi.user.dto.UserResponse;
 import com.kia.jobhubapi.user.entity.User;
 import com.kia.jobhubapi.user.mapper.UserMapper;
 import com.kia.jobhubapi.user.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,13 +48,10 @@ public class UserServiceImpl implements UserService{
 
 
     @Override
-    public List<UserResponse> getAllUsers() {
+    public Page<UserResponse> getAllUsers(Pageable pageable) {
 
-        return userRepository.findAll()
-                .stream()
-                .map(UserMapper::toUserResponse)
-                .toList();
-
+        return userRepository.findAll(pageable)
+                .map(UserMapper::toUserResponse);
     }
 
     @Override
