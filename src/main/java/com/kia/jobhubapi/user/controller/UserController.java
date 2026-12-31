@@ -14,11 +14,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RestController // serialized returned objects as  JSON
+@RestController
 @RequestMapping("/api/v1/users")
 @Tag(name = "Users", description = "User Management APIs")
 public class UserController {
-
 
     private final UserService userService;
 
@@ -40,7 +39,6 @@ public class UserController {
                 .status(HttpStatus.OK)
                 .body(response);
     }
-
 
 
 
@@ -74,7 +72,6 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.NO_CONTENT)
                 .build();
-
     }
 
 
