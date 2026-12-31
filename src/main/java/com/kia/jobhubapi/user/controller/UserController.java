@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -44,7 +45,9 @@ public class UserController {
 
     @GetMapping
     @Operation(summary = "Get all Users" , description = "Retrieve all users with pagination and sorting")
-    public ResponseEntity<Page<UserResponse>> getAllUsers(@PageableDefault(
+    public ResponseEntity<Page<UserResponse>> getAllUsers(
+            @ParameterObject
+            @PageableDefault(
             size = 10,
             sort = "createdAt",
             direction = Sort.Direction.DESC
