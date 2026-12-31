@@ -33,7 +33,7 @@ public class JobController {
     @Operation
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Job created successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid job data!")
+            @ApiResponse(responseCode = "400", description = "Invalid job data")
     })
     public ResponseEntity<JobResponse> createJob(@RequestBody JobRequest request){
 
@@ -78,6 +78,15 @@ public class JobController {
     }
 
 
+    @PatchMapping("/{id}")
+    @Operation(summary = "Update Job")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Job updated successfully"),
+            @ApiResponse(responseCode = "404", description = "Job not found"),
+            @ApiResponse(responseCode = "400", description = "Invalid job data")
+    })
+    public ResponseEntity<JobResponse> updateJob(
+            @PathVariable Long id, @RequestBody UpdateJobRequest request){
 
         JobResponse response = jobService.updateJob(id, request);
 
@@ -90,15 +99,11 @@ public class JobController {
     @PatchMapping("/{id}/close")
     @Operation(summary = "Close Job")
     @ApiResponses({
-            @ApiResponse(responseCode = "200",
-                    description = "Job closed successfully"),
-            @ApiResponse(responseCode = "404",
-                    description = "Job not found"),
-            @ApiResponse(responseCode = "400",
-                    description = "Job is already closed")
+            @ApiResponse(responseCode = "200", description = "Job closed successfully"),
+            @ApiResponse(responseCode = "404", description = "Job not found"),
+            @ApiResponse(responseCode = "400", description = "Job is already closed")
     })
-    public ResponseEntity<JobResponse> closeJob(
-            @PathVariable Long id) {
+    public ResponseEntity<JobResponse> closeJob(@PathVariable Long id) {
 
         JobResponse response = jobService.closeJob(id);
 
