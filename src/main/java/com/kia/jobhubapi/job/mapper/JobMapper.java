@@ -22,14 +22,17 @@ public final class JobMapper {
 
     // Maps JobRequest DTO to Job Entity
     public static Job toJobEntity(JobRequest request){
-        return new Job(
-                request.title(),
-                request.description(),
-                request.city(),
-                request.salary(),
-                JobStatus.OPEN
-        );
+        Job job = new Job();
+
+        job.setTitle(request.title());
+        job.setDescription(request.description());
+        job.setCity(request.city());
+        job.setSalary(request.salary());
+        job.setStatus(JobStatus.OPEN);
+
+        return job;
     }
+
 
     // Updates Job Entity
     public static void updateJobEntity(Job job, UpdateJobRequest request){
