@@ -7,11 +7,11 @@ import com.kia.jobhubapi.user.entity.User;
 import com.kia.jobhubapi.user.mapper.UserMapper;
 import com.kia.jobhubapi.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 
 @Service
+@Transactional(readOnly = true)
 public class UserServiceImpl implements UserService{
 
     private final UserRepository userRepository;
@@ -22,6 +22,7 @@ public class UserServiceImpl implements UserService{
 
 
     @Override
+    @Transactional
     public UserResponse createUser(UserRequest request) {
 
         User user = UserMapper.toUserEntity(request);
@@ -55,6 +56,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
+    @Transactional
     public void deleteUser(Long id) {
 
         User user = userRepository.findById(id)
