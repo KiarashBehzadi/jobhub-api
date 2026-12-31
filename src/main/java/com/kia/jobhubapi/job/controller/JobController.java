@@ -1,8 +1,8 @@
 package com.kia.jobhubapi.job.controller;
 
-
 import com.kia.jobhubapi.job.dto.JobRequest;
 import com.kia.jobhubapi.job.dto.JobResponse;
+import com.kia.jobhubapi.job.dto.UpdateJobRequest;
 import com.kia.jobhubapi.job.service.JobService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -27,7 +27,6 @@ public class JobController {
     public JobController(JobService jobService) {
         this.jobService = jobService;
     }
-
 
 
     @PostMapping
@@ -62,19 +61,47 @@ public class JobController {
     }
 
 
+    @GetMapping
+    @Operation(summary = "Get all jobs", description = "Retrieve all jobs with pagination and sorting")
+    public ResponseEntity<Page<JobResponse>> getAllJobs(
+            @PageableDefault(
+                    size = 10,
+                    sort = "createdAt",
+                    direction = Sort.Direction.DESC
+            ) Pageable pageable){
+
+        Page<JobResponse> responses = jobService.getAllJobs(pageable);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(responses);
+    }
 
 
 
+        JobResponse response = jobService.updateJob(id, request);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(response);
+    }
 
 
 
+        JobResponse response = jobService.closeJob(id);
 
-
-
-
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(response);
+    }
 
 
 
 
 
 }
+
+
+
+
+
