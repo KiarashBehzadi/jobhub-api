@@ -10,8 +10,8 @@ public final class ApplicationMapper {
     public static ApplicationResponse toAppResponse(Application application){
         return new ApplicationResponse(
                 application.getId(),
-                application.getCandidate().getId(),
-                application.getCandidate().getFullName(),
+                application.getUser().getId(),
+                application.getUser().getFullName(),
                 application.getJob().getId(),
                 application.getJob().getTitle(),
                 application.getJob().getStatus()
